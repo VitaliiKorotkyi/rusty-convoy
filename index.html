@@ -117,6 +117,32 @@
     #top { top: auto; bottom: 130px; }
     #help { display: none; }
   }
+  #touch-controls { display: none; }
+  @media (any-pointer: coarse) {
+    body > canvas { touch-action: none; }
+    #help { display: none; }
+    #touch-controls { position: fixed; inset: auto max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); z-index: 4; display: grid; gap: 6px; pointer-events: none; }
+    body:has(:is(#screen, #choice, #station, #side).on) #touch-controls { display: none; }
+    .touch-actions, .touch-drive, .touch-drive > div { display: flex; gap: 4px; }
+    .touch-actions { justify-content: center; }
+    .touch-drive { justify-content: space-between; }
+    #touch-controls button { pointer-events: auto; min-width: 44px; min-height: 44px; padding: 3px 6px; border: 1px solid var(--edge); border-radius: 8px; background: rgba(32, 24, 18, .92); color: #fff1d6; font-size: 13px; font-weight: bold; user-select: none; touch-action: none; }
+    #touch-controls button:is(:active, [data-pressed]) { background: #76512f; }
+    #crew { bottom: 116px; max-width: 100%; }
+    #top { top: auto; bottom: 170px; }
+    #prompt { bottom: 220px; width: max-content; max-width: 90vw; font-size: 14px; }
+    #nitro { bottom: 208px; }
+    #side { width: min(420px, 92vw); }
+    #station .opt, #choice .opt, #screen .opt { min-height: 44px; }
+  }
+  @media (any-pointer: coarse) and (max-width: 600px) {
+    #res { width: 215px; }
+    #mapw canvas { width: 120px; height: 120px; }
+    #quests { top: 128px; width: 150px; font-size: 10px; }
+    #screen h1 { font-size: clamp(24px, 9vw, 48px); }
+    #screen .title .spr, .panel.ev .spr { max-width: 100%; }
+    .panel.ev { flex-direction: column; }
+  }
 </style>
 </head>
 <body>
@@ -145,6 +171,27 @@
   <div id="toast" class="hud"></div>
   <div id="prompt" class="hud box"></div>
   <div id="fps" class="hud"></div>
+  <div id="touch-controls" aria-label="Сенсорное управление">
+    <div class="touch-actions">
+      <button type="button" data-action="KeyE">Действие</button>
+      <button type="button" data-action="Tab">Прицеп</button>
+      <button type="button" data-action="KeyC">Камера</button>
+      <button type="button" data-action="KeyG">Мины</button>
+      <button type="button" data-action="KeyM">Звук</button>
+    </div>
+    <div class="touch-drive">
+      <div>
+        <button type="button" data-hold="KeyA" aria-label="Налево">←</button>
+        <button type="button" data-hold="KeyD" aria-label="Направо">→</button>
+      </div>
+      <div>
+        <button type="button" data-hold="KeyS" aria-label="Назад">↓</button>
+        <button type="button" data-hold="Space">Стоп</button>
+        <button type="button" data-hold="ShiftLeft">Нитро</button>
+        <button type="button" data-hold="KeyW" aria-label="Вперёд">↑</button>
+      </div>
+    </div>
+  </div>
   <div id="station"></div>
   <div id="choice"></div>
   <div id="screen"></div>
